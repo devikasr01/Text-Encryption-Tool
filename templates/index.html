@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Text Encryption Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Encryption Tool</h1>
+        <form id="encryptForm" method="POST" action="/process" enctype="multipart/form-data">
+            <label for="key">🔑 Enter Key:</label>
+            <input type="text" name="key" id="key" placeholder="e.g., SECRETKEY" required>
+
+            <label for="text">📝 Enter Text (or leave blank to upload a file):</label>
+            <textarea name="text" id="text" placeholder="Type or paste text here..."></textarea>
+
+            <div class="drop-zone" onclick="document.getElementById('fileInput').click();">
+                📁 Drag and drop a file here or click to upload
+                <input type="file" id="fileInput" name="file" hidden>
+            </div>
+
+            <label>⚙️ Mode:</label>
+            <div class="radio-group">
+                <label><input type="radio" name="mode" value="encrypt" checked> Encrypt</label>
+                <label><input type="radio" name="mode" value="decrypt"> Decrypt</label>
+            </div>
+
+            <label>📤 Output Format:</label>
+            <div class="radio-group">
+                <label><input type="radio" name="output_mode" value="display" checked> Display on Page</label>
+                <label><input type="radio" name="output_mode" value="download"> Download as File</label>
+            </div>
+
+            <button type="submit">🚀 Process</button>
+        </form>
+
+        {% if result %}
+        <div class="result-section">
+            <h2>🧾 Result:</h2>
+            <textarea readonly>{{ result }}</textarea>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
